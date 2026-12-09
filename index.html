@@ -359,8 +359,9 @@
       <span class="chip ok">Теги в сборках 3.0.0.0 с 30 сентября — можно писать тесты</span>
       <span class="chip ok">Теги с пометкой «3.0.1.0» — только в сборках 3.0.1.0</span>
       <span class="chip ok">Иконки и тема проверены на Android Demo и iOS Demo</span>
+      <span class="chip ok">Теги уведомлений проверены на Android Demo и iOS Demo</span>
       <span class="chip warn">Часть кнопок меняет настоящие данные — см. «Осторожно»</span>
-      <span class="chip">Обновлено 27 ноября 2026</span>
+      <span class="chip">Обновлено 9 декабря 2026</span>
     </div>
     <nav class="toc" aria-label="Содержание">
       <a href="#find">Как искать</a>
@@ -519,13 +520,13 @@ AppiumBy.accessibilityId("profile_holiday_icons_checkbox")</pre>
   <section id="registry" class="registry">
     <div class="screen-head">
       <h2>Список тегов</h2>
-      <span class="small">Пилот — 28 сентября, займы, оплата, договоры и профиль — 29 сентября, карты, сервисы, подпись по АСП, документы личности, экран результата, вакансии, новости, персональный менеджер, «О приложении» и ИИ-чат — 30 сентября, дополнение карточек займов — 9 октября, главная — 14 октября, регион действия у патента — 3 ноября, подтверждение даты рождения при входе — 13 ноября, настройки иконок и темы — 27 ноября 2026</span>
+      <span class="small">Пилот — 28 сентября, займы, оплата, договоры и профиль — 29 сентября, карты, сервисы, подпись по АСП, документы личности, экран результата, вакансии, новости, персональный менеджер, «О приложении» и ИИ-чат — 30 сентября, дополнение карточек займов — 9 октября, главная — 14 октября, регион действия у патента — 3 ноября, подтверждение даты рождения при входе — 13 ноября, настройки иконок и темы — 27 ноября, разрешение на уведомления — 9 декабря 2026</span>
     </div>
     <div class="registry-tools">
       <label for="tag-filter">Найти элемент или тег</label>
-      <input id="tag-filter" type="search" placeholder="Например, pay, holiday или «назад»" autocomplete="off">
+      <input id="tag-filter" type="search" placeholder="Например, pay, notification или «назад»" autocomplete="off">
     </div>
-    <p class="empty-result" id="registry-empty" hidden>Ничего не найдено. Попробуйте часть тега, например <code>home</code>.</p>
+    <p class="empty-result" id="registry-empty" hidden>Ничего не найдено. Попробуйте часть тега, например <code>notification</code>.</p>
 
     <div class="screen" data-screen>
       <h3>На всех экранах</h3>
@@ -929,6 +930,9 @@ AppiumBy.accessibilityId("profile_holiday_icons_checkbox")</pre>
             <tr><td>Мои договоры, Мои карты, Мои документы</td><td><span class="tag">profile_my_contracts_button</span> <span class="tag">profile_my_cards_button</span> <span class="tag">profile_my_documents_button</span></td><td>«Мои документы» — если клиент есть в базе</td></tr>
             <tr><td>Персональный менеджер, справка, офисы, связаться с нами</td><td><span class="tag">profile_personal_manager_button</span> <span class="tag">profile_certificate_button</span> <span class="tag">profile_offices_button</span> <span class="tag">profile_contact_us_button</span></td><td></td></tr>
             <tr><td>Заголовки «Настройки приложения» и «Информация»</td><td><span class="tag">profile_app_settings_title</span> <span class="tag">profile_information_title</span></td><td></td></tr>
+            <tr><td>Пуш-уведомления: карточка и переключатель</td><td><span class="tag">profile_notification_permission_card</span> <span class="tag">profile_notification_permission_switch</span></td><td>первая карточка в настройках приложения; положение переключателя отражает системный показ</td></tr>
+            <tr><td>Диалоги разрешения: предупреждение, отключение, включение</td><td><span class="tag">notification_disable_warning_dialog</span> <span class="tag">notification_disable_instruction_dialog</span> <span class="tag">notification_enable_instruction_dialog</span></td><td>показывается один из трёх по действию пользователя</td></tr>
+            <tr><td>Диалог разрешения: заголовок, текст, тёмная и красная кнопки</td><td><span class="tag">notification_permission_dialog_title</span> <span class="tag">notification_permission_dialog_message</span> <span class="tag">notification_permission_dialog_dark_button</span> <span class="tag">notification_permission_dialog_red_button</span></td><td>в каждом диалоге; в предупреждении тёмная кнопка «Отключить», в инструкции — «Отмена»</td></tr>
             <tr><td>Тема, код доступа</td><td><span class="tag">profile_theme_button</span> <span class="tag">profile_change_access_code_button</span></td><td></td></tr>
             <tr><td>Вход по биометрии: переключатель или подсказка</td><td><span class="tag">profile_biometric_switch</span> <span class="tag">profile_biometric_help_button</span></td><td>переключатель — если на устройстве настроена биометрия, иначе кнопка подсказки</td></tr>
             <tr><td>О компании, информация для клиента, о приложении</td><td><span class="tag">profile_about_company_button</span> <span class="tag">profile_client_info_button</span> <span class="tag">profile_about_app_button</span></td><td></td></tr>
@@ -1367,14 +1371,18 @@ AppiumBy.accessibilityId("profile_holiday_icons_checkbox")</pre>
         <table>
           <thead><tr><th>Элемент</th><th>Тег</th><th>Когда есть</th></tr></thead>
           <tbody>
+            <tr><td>Карточка о выключенном системном показе</td><td><span class="tag">notifications_permission_card</span></td><td>над пустой или заполненной историей, пока показ выключен; после включения исчезает</td></tr>
+            <tr><td>Колокольчик, заголовок и текст карточки</td><td><span class="tag">notifications_permission_image</span> <span class="tag">notifications_permission_title</span> <span class="tag">notifications_permission_text</span></td><td>иллюстрация и тексты из макета МП-174</td></tr>
+            <tr><td>Включить уведомления</td><td><span class="tag">notifications_permission_button</span></td><td>запускает общий сценарий разрешения</td></tr>
             <tr><td>Список уведомлений</td><td><span class="tag">notifications_list</span></td><td></td></tr>
             <tr><td>Дата над группой</td><td><span class="tag">notifications_date_text</span></td><td></td></tr>
             <tr><td>Уведомление</td><td><span class="tag">notifications_item</span></td><td>нажимается, если в нём есть ссылка</td></tr>
             <tr><td>Заголовок, текст, время</td><td><span class="tag">notifications_item_title</span> <span class="tag">notifications_item_text</span> <span class="tag">notifications_item_time_text</span></td><td></td></tr>
-            <tr><td>«Пока ничего нет»</td><td><span class="tag">notifications_empty_text</span></td><td>если уведомлений нет</td></tr>
+            <tr><td>«Пока ничего нет»</td><td><span class="tag">notifications_empty_text</span></td><td>если уведомлений нет; карточка о выключенном показе при этом остаётся сверху</td></tr>
           </tbody>
         </table>
       </div>
+      <p class="small">Кнопку карточки ищите по <code>AppiumBy.id("notifications_permission_button")</code> на Android и <code>AppiumBy.accessibilityId("notifications_permission_button")</code> на iOS. После возврата из системных настроек заново прочитайте дерево: карточка исчезает только при включённом показе.</p>
     </div>
 
     <div class="screen" data-screen>
@@ -1564,7 +1572,7 @@ AppiumBy.accessibilityId("profile_holiday_icons_checkbox")</pre>
   </section>
 
   <footer>
-    <div>Обновлено 27 ноября 2026. Источники:</div>
+    <div>Обновлено 9 декабря 2026. Источники:</div>
     <ul>
       <li><a href="https://github.com/appium/appium-uiautomator2-driver" target="_blank" rel="noopener">Драйвер UiAutomator2: disableIdLocatorAutocompletion, mapTestTagToResourceId</a></li>
       <li><a href="https://kotlinlang.org/docs/multiplatform/compose-ios-accessibility.html" target="_blank" rel="noopener">Compose Multiplatform: доступность на iOS, testTag и accessibilityIdentifier</a></li>
