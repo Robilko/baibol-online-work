@@ -418,7 +418,9 @@
       <div class="code">
         <button class="copy" type="button" data-copy="contacts-example-android">Копировать</button>
 <pre id="contacts-example-android">// Android, Java / Kotlin
-driver.findElements(AppiumBy.id("contact_persons_rf_phone_input"))</pre>
+driver.findElements(AppiumBy.id("contact_persons_rf_phone_input"))
+// В открытой шторке один элемент на каждый номер
+driver.findElements(AppiumBy.id("contact_persons_picker_item_phone_link"))</pre>
       </div>
       <div class="code">
         <button class="copy" type="button" data-copy="contacts-example-ios">Копировать</button>
@@ -666,6 +668,8 @@ AppiumBy.accessibilityId("profile_holiday_icons_checkbox")</pre>
             <tr><td>Стрелка справа от заголовка группы баннеров <span class="chip next">3.0.1.0</span></td><td><span class="tag">home_service_banners_arrow_button</span> <span class="tag">home_government_checks_banners_arrow_button</span> <span class="tag">home_russia_life_banners_arrow_button</span></td><td>у «Сервисов», «Проверки в госбазах» и «Жизни в России»; открывает тот же раздел, что и заголовок</td></tr>
             <tr><td>Ряд карточек займов <span class="chip next">3.0.1.0</span></td><td><span class="tag">home_loan_cards_list</span></td><td>если есть займы или нужно подписание. При нескольких карточках ряд листается вбок, при одной это контейнер карточки. Сами карточки — см. «Карточки займов»</td></tr>
             <tr><td>Подписать документы по АСП</td><td><span class="tag">home_asp_signing_button</span></td><td>если нужно подписание; карточка в том же ряду</td></tr>
+            <tr><td>Шторка доступа к контактам на главной</td><td><span class="tag">home_contacts_access_close_button</span> <span class="tag">home_contacts_access_title</span> <span class="tag">home_contacts_access_message</span></td><td><span class="platform android">Android</span> (RuStore, AppGallery, сайт) закрытие касанием области над шторкой, заголовок и пояснение</td></tr>
+            <tr><td>«Отказаться» и «Предоставить»</td><td><span class="tag">home_contacts_access_deny_button</span> <span class="tag">home_contacts_access_allow_button</span></td><td><span class="platform android">Android</span> (RuStore, AppGallery, сайт) системное разрешение запрашивается после «Предоставить»</td></tr>
             <tr><td>Добавить данные (контактные лица)</td><td><span class="tag">home_contact_persons_button</span></td><td>если есть запрос контактных лиц от КМа (в том числе без заявок и договоров); карточка в том же ряду</td></tr>
             <tr><td>Заявка на займ: сумма</td><td><span class="tag">home_loan_application_sum_slider</span> <span class="tag">home_loan_application_sum_slider_title</span> <span class="tag">home_loan_application_sum_slider_value</span></td><td>если у клиента нет займов</td></tr>
             <tr><td>Заявка на займ: срок</td><td><span class="tag">home_loan_application_term_slider</span> <span class="tag">home_loan_application_term_slider_title</span> <span class="tag">home_loan_application_term_slider_value</span></td><td>если у клиента нет займов</td></tr>
@@ -841,7 +845,7 @@ AppiumBy.accessibilityId("profile_holiday_icons_checkbox")</pre>
           <tbody>
             <tr><td>Успех или ошибка — весь экран</td><td><span class="tag">result_success</span> <span class="tag">result_error</span></td><td>на iOS — элемент типа <code>Other</code></td></tr>
             <tr><td>Заголовок и текст</td><td><span class="tag">result_title</span> <span class="tag">result_message</span></td><td>текст есть не во всех сценариях</td></tr>
-            <tr><td>Контакты колл-центра</td><td><span class="tag">result_contact_center_text</span></td><td>только у ошибки</td></tr>
+            <tr><td>Контакты колл-центра</td><td><span class="tag">result_contact_center_text</span></td><td>по умолчанию на ошибках. Отсутствует на успехе и при трёх ошибках контактных лиц (частичное сохранение, полный сбой, дубли)</td></tr>
             <tr><td>Новости и акции в Telegram</td><td><span class="tag">result_telegram_button</span></td><td>только у успеха; открывает Telegram</td></tr>
             <tr><td>На главную</td><td><span class="tag">result_main_button</span></td><td>тег кнопки зависит от действия, а не от места: одна и та же кнопка бывает основной и второй</td></tr>
             <tr><td>Остались вопросы?</td><td><span class="tag">result_questions_button</span></td><td>открывает чат поддержки — см. «Осторожно»</td></tr>
@@ -1261,7 +1265,10 @@ AppiumBy.accessibilityId("profile_holiday_icons_checkbox")</pre>
             <tr><td>Ошибки ФИО и телефона в РФ</td><td><span class="tag">contact_persons_rf_fio_input_error</span> <span class="tag">contact_persons_rf_phone_input_error</span></td><td>проверяйте непустой текст ошибки</td></tr>
             <tr><td>Ошибки ФИО и телефона на Родине</td><td><span class="tag">contact_persons_homeland_fio_input_error</span> <span class="tag">contact_persons_homeland_phone_input_error</span></td><td>проверяйте непустой текст ошибки</td></tr>
             <tr><td>Сохранить контакты</td><td><span class="tag">contact_persons_save_button</span></td><td>появляется после первого корректно заполненного контакта. Активна, когда заполнены все запрошенные контакты без ошибок</td></tr>
-            <tr><td>Шторка телефонной книги: заголовок, поиск, список, карточка, номер</td><td><span class="tag">contact_persons_picker_dialog_title</span> <span class="tag">contact_persons_picker_search_input</span> <span class="tag">contact_persons_picker_list</span> <span class="tag">contact_persons_picker_item</span> <span class="tag">contact_persons_picker_item_phone_link</span></td><td><span class="platform android">Android</span> (RuStore, AppGallery, сайт) в отдельном окне шторки</td></tr>
+            <tr><td>Шторка телефонной книги, заголовок и поиск</td><td><span class="tag">contact_persons_picker_dialog_title</span> <span class="tag">contact_persons_picker_search_input</span></td><td><span class="platform android">Android</span> (RuStore, AppGallery, сайт) в отдельном окне шторки</td></tr>
+            <tr><td>Загрузка, пустая выдача или список</td><td><span class="tag">loader</span> <span class="tag">contact_persons_picker_empty_text</span> <span class="tag">contact_persons_picker_list</span></td><td><span class="platform android">Android</span> (RuStore, AppGallery, сайт) состояния взаимоисключающие</td></tr>
+            <tr><td>Контакт и выбор номера</td><td><span class="tag">contact_persons_picker_item</span> <span class="tag">contact_persons_picker_item_phone_link</span></td><td><span class="platform android">Android</span> (RuStore, AppGallery, сайт) одна группа на контакт. Нажимайте на строку нужного номера, даже если у контакта их несколько</td></tr>
+            <tr><td>Имя, инициалы и номер в строке</td><td><span class="tag">contact_persons_picker_item_name_text</span> <span class="tag">contact_persons_picker_item_initials_text</span> <span class="tag">contact_persons_picker_item_phone_text</span></td><td><span class="platform android">Android</span> (RuStore, AppGallery, сайт) без букв вместо инициалов видна иконка. В номере возможны пробелы, скобки и дефисы</td></tr>
             <tr><td>Доступ запрещён: заголовок и «Перейти»</td><td><span class="tag">contact_persons_permission_settings_dialog_title</span> <span class="tag">contact_persons_permission_settings_dialog_confirm_button</span></td><td><span class="platform android">Android</span> (RuStore, AppGallery, сайт) в отдельном окне диалога, если системный запрос исчерпан; перед первым системным запросом — стандартный диалог <span class="tag">dialog_title</span> <span class="tag">dialog_message</span> <span class="tag">dialog_confirm_button</span> <span class="tag">dialog_dismiss_button</span></td></tr>
           </tbody>
         </table>
@@ -1526,7 +1533,7 @@ AppiumBy.accessibilityId("profile_holiday_icons_checkbox")</pre>
         <div class="kind"><span class="platform android">Android</span></div>
         <div class="body">
           <h3>Диалоги при первом запуске</h3>
-          <p>Может появиться диалог с инструкцией про уведомления, запрос разрешения на звонки для автозаполнения кода и запрос доступа к контактам (на RuStore, AppGallery и сайте). У стандартных диалогов теги: <span class="tag">dialog_title</span>, <span class="tag">dialog_message</span>, <span class="tag">dialog_confirm_button</span>, <span class="tag">dialog_dismiss_button</span>.</p>
+          <p>Может появиться диалог с инструкцией про уведомления, запрос разрешения на звонки для автозаполнения кода и шторка доступа к контактам (Android RuStore, AppGallery и сайт). В шторке используются теги <code>home_contacts_access_…</code>. У стандартных диалогов остаются теги <span class="tag">dialog_title</span>, <span class="tag">dialog_message</span>, <span class="tag">dialog_confirm_button</span>, <span class="tag">dialog_dismiss_button</span>.</p>
         </div>
       </div>
     </div>
@@ -1609,10 +1616,17 @@ AppiumBy.accessibilityId("profile_holiday_icons_checkbox")</pre>
       </li>
       <li>
         <div class="body">
+          <div class="title"><h3>Шторки контактов и ошибки сохранения · 15 декабря 2026</h3><span class="chip">Сверено по коду</span></div>
+          <p>На Android Demo проверены запрос доступа, выбор номера и пустой результат поиска. Три экрана ошибок проверены на локальных тестовых данных без отправки формы. На iOS отрисовку обновлённых ошибок не проверяли.</p>
+          <p>В сборках с обновлённым интерфейсом ищите строки и пустой результат по <code>contact_persons_picker</code>, заголовок, текст, кнопки и область закрытия на главной по <code>home_contacts_access</code>. Для трёх ошибок контактных лиц проверяйте отсутствие <code>result_contact_center_text</code>. В других сценариях ошибок блок остаётся по умолчанию.</p>
+        </div>
+      </li>
+      <li>
+        <div class="body">
           <div class="title"><h3>Дополнение: добавление контактных лиц (МП-171)</h3><span class="chip ok">Проверено на Android Demo и iOS Demo</span></div>
           <p>Добавлены теги экрана «Контактные лица» (включая модальную шторку выбора контакта на Android RuStore/AppGallery/сайте), кнопка карточки на главной <span class="tag">home_contact_persons_button</span>, кнопка возврата на экране ошибки <span class="tag">result_back_to_contact_persons_button</span> и блок «Быстрый доступ к контактам» в профиле (<span class="tag">profile_contacts_permission_card</span>, <span class="tag">profile_contacts_permission_switch</span>, <code>profile_contacts_settings_dialog_…</code>). На экране «О приложении» удалены 13 тегов убранного блока «Поделиться» и его диалогов контактов (<code>app_info_share_…</code>, <code>app_info_contacts_…</code>, <code>app_info_permission_settings_dialog_…</code>).</p>
           <p>На Android Demo и iOS Demo проверены карточка на главной, форма, экран успеха и переход по ссылке при открытом и закрытом запросе. В RuStore Demo проверены выбор из телефонной книги и доступ в профиле. В Google Demo и на iOS доступен только ручной ввод.</p>
-          <p>Кнопка <span class="tag">result_back_to_contact_persons_button</span> сверена по коду. Возврат после ошибки, частичное сохранение и повторы проверены модульными тестами. Для пустого результата поиска и имени в шторке отдельных тегов нет.</p>
+          <p>Кнопка <span class="tag">result_back_to_contact_persons_button</span> сверена по коду. Возврат после ошибки, частичное сохранение и повторы проверены модульными тестами.</p>
         </div>
       </li>
     </ol>
