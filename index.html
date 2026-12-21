@@ -361,7 +361,7 @@
       <span class="chip ok">Иконки и тема проверены на Android Demo и iOS Demo</span>
       <span class="chip ok">Теги уведомлений проверены на Android Demo и iOS Demo</span>
       <span class="chip warn">Часть кнопок меняет настоящие данные — см. «Осторожно»</span>
-      <span class="chip">Обновлено 18 декабря 2026</span>
+      <span class="chip">Обновлено 21 декабря 2026</span>
     </div>
     <nav class="toc" aria-label="Содержание">
       <a href="#find">Как искать</a>
@@ -1462,9 +1462,28 @@ AppiumBy.accessibilityId("sign_in_button")</pre>
             <tr><td>Оценка приложения: первый шаг</td><td><span class="tag">app_review_title</span> <span class="tag">app_review_text</span> <span class="tag">app_review_no_button</span> <span class="tag">app_review_yes_button</span> <span class="tag">app_review_later_button</span></td><td></td></tr>
             <tr><td>Оценка приложения: отзыв</td><td><span class="tag">app_review_feedback_input</span> <span class="tag">app_review_send_button</span></td><td>после «Нет»</td></tr>
             <tr><td>Закрыть оценку приложения</td><td><span class="tag">app_review_close_button</span></td><td>прозрачная область над шторкой</td></tr>
+            <tr id="vpn-warning"><td>Предупреждение о VPN: тексты</td><td><span class="tag">vpn_warning_title</span> <span class="tag">vpn_warning_subtitle</span> <span class="tag">vpn_warning_message</span></td><td>когда активен VPN и в Remote Config включён <code>vpn_warning_enabled</code> (по умолчанию <code>true</code>); 3.0.3.0</td></tr>
+            <tr><td>Предупреждение о VPN: закрытие</td><td><span class="tag">vpn_warning_close_button</span> <span class="tag">vpn_warning_dismiss_area</span></td><td>кнопка с крестиком в правом верхнем углу и прозрачная область над шторкой; 3.0.3.0</td></tr>
           </tbody>
         </table>
       </div>
+      <h4>Как проверить предупреждение о VPN</h4>
+      <p class="small">Шторка не блокирует приложение и может появиться поверх любого экрана (включая вход и PIN-код), если активен VPN и в Firebase Remote Config <code>vpn_warning_enabled=true</code>. Показ откладывается, пока открыты глобальные окна обновления, запроса уведомлений, оценки приложения или новости с сервера. Закрывается по <code>vpn_warning_close_button</code>, тапу на <code>vpn_warning_dismiss_area</code>, свайпу вниз или кнопке «Назад». После закрытия повторно не появляется, пока VPN остаётся активным (кратковременный разрыв короче 2 секунд при смене сети закрытие не сбрасывает); возвращается после отключения VPN от 2 секунд и повторного включения либо после перезапуска приложения. На Android при раздельном туннелировании с исключением приложения шторка не показывается.</p>
+      <div class="setup">
+        <div class="code">
+          <button class="copy" type="button" data-copy="vpn-warning-example-android">Копировать</button>
+<pre id="vpn-warning-example-android">// Android, Java / Kotlin
+AppiumBy.id("vpn_warning_title")
+AppiumBy.id("vpn_warning_close_button")</pre>
+        </div>
+        <div class="code">
+          <button class="copy" type="button" data-copy="vpn-warning-example-ios">Копировать</button>
+<pre id="vpn-warning-example-ios">// iOS, Java / Kotlin
+AppiumBy.accessibilityId("vpn_warning_title")
+AppiumBy.accessibilityId("vpn_warning_close_button")</pre>
+        </div>
+      </div>
+      <p class="note">Теги и условия показа сверены по коду (<code>ShellTestTags</code>, <code>VpnWarningBottomSheet</code>, <code>AppIllustratedBottomSheet</code> с <code>exposeTestTags()</code>). Показ и закрытие шторки проверены вручную на Android Demo и iOS Demo. Отдельного прогона этих селекторов через Appium и инспекции дерева элементов на устройствах не было.</p>
     </div>
   </section>
 
@@ -1649,11 +1668,18 @@ AppiumBy.accessibilityId("sign_in_button")</pre>
           <p>Кнопка <span class="tag">result_back_to_contact_persons_button</span> сверена по коду. Возврат после ошибки, частичное сохранение и повторы проверены модульными тестами.</p>
         </div>
       </li>
+      <li>
+        <div class="body">
+          <div class="title"><h3>Предупреждение об использовании VPN · 21 декабря 2026</h3><span class="chip">Сверено по коду</span></div>
+          <p>В разделе <a href="#vpn-warning">«Редкие окна»</a> добавлены 5 тегов неблокирующей шторки предупреждения о VPN: <span class="tag">vpn_warning_title</span>, <span class="tag">vpn_warning_subtitle</span>, <span class="tag">vpn_warning_message</span>, <span class="tag">vpn_warning_close_button</span> и <span class="tag">vpn_warning_dismiss_area</span>. Показ управляется общим флагом Firebase Remote Config <code>vpn_warning_enabled</code> (по умолчанию <code>true</code>) и доступен в сборках 3.0.3.0.</p>
+          <p>Теги сверены по коду на Android и iOS, сценарии координатора и детектора покрыты unit-тестами, показ и закрытие шторки проверены вручную на Android Demo и iOS Demo. Отдельной проверки селекторов в Appium Inspector / дереве доступности на устройствах не проводилось.</p>
+        </div>
+      </li>
     </ol>
   </section>
 
   <footer>
-    <div>Обновлено 18 декабря 2026. Источники:</div>
+    <div>Обновлено 21 декабря 2026. Источники:</div>
     <ul>
       <li><a href="https://github.com/appium/appium-uiautomator2-driver" target="_blank" rel="noopener">Драйвер UiAutomator2: disableIdLocatorAutocompletion, mapTestTagToResourceId</a></li>
       <li><a href="https://kotlinlang.org/docs/multiplatform/compose-ios-accessibility.html" target="_blank" rel="noopener">Compose Multiplatform: доступность на iOS, testTag и accessibilityIdentifier</a></li>
