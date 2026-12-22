@@ -361,7 +361,7 @@
       <span class="chip ok">Иконки и тема проверены на Android Demo и iOS Demo</span>
       <span class="chip ok">Теги уведомлений проверены на Android Demo и iOS Demo</span>
       <span class="chip warn">Часть кнопок меняет настоящие данные — см. «Осторожно»</span>
-      <span class="chip">Обновлено 21 декабря 2026</span>
+      <span class="chip">Обновлено 22 декабря 2026</span>
     </div>
     <nav class="toc" aria-label="Содержание">
       <a href="#find">Как искать</a>
@@ -846,7 +846,7 @@ AppiumBy.accessibilityId("profile_holiday_icons_checkbox")</pre>
             <tr><td>Успех или ошибка — весь экран</td><td><span class="tag">result_success</span> <span class="tag">result_error</span></td><td>на iOS — элемент типа <code>Other</code></td></tr>
             <tr><td>Заголовок и текст</td><td><span class="tag">result_title</span> <span class="tag">result_message</span></td><td>текст есть не во всех сценариях</td></tr>
             <tr><td>Контакты колл-центра</td><td><span class="tag">result_contact_center_text</span></td><td>по умолчанию на ошибках. Отсутствует на успехе и при трёх ошибках контактных лиц (частичное сохранение, полный сбой, дубли)</td></tr>
-            <tr><td>Новости и акции в Telegram</td><td><span class="tag">result_telegram_button</span></td><td>только у успеха; открывает Telegram</td></tr>
+            <tr><td>Новости и акции в MAX <span class="chip next">3.0.2.0</span></td><td><span class="tag">result_max_button</span></td><td>только у успеха; открывает канал MAX (в 3.0.0.0–3.0.1.0 тег назывался <code>result_telegram_button</code>)</td></tr>
             <tr><td>На главную</td><td><span class="tag">result_main_button</span></td><td>тег кнопки зависит от действия, а не от места: одна и та же кнопка бывает основной и второй</td></tr>
             <tr><td>Остались вопросы?</td><td><span class="tag">result_questions_button</span></td><td>открывает чат поддержки — см. «Осторожно»</td></tr>
             <tr><td>Мои карты</td><td><span class="tag">result_cards_button</span></td><td>после привязки карты</td></tr>
@@ -1675,11 +1675,18 @@ AppiumBy.accessibilityId("vpn_warning_close_button")</pre>
           <p>Теги сверены по коду на Android и iOS, сценарии координатора и детектора покрыты unit-тестами, показ и закрытие шторки проверены вручную на Android Demo и iOS Demo. Отдельной проверки селекторов в Appium Inspector / дереве доступности на устройствах не проводилось.</p>
         </div>
       </li>
+      <li>
+        <div class="body">
+          <div class="title"><h3>Замена Telegram на MAX (МП-199) · 22 декабря 2026</h3><span class="chip ok">Проверено на Android Demo и iOS Demo</span></div>
+          <p>На экране успешного результата кнопка перехода в Telegram-канал заменена на «Новости и акции в MAX!»; тег переименован: <code>result_telegram_button</code> → <span class="tag">result_max_button</span> (доступно в сборках 3.0.2.0 и новее).</p>
+          <p>Тег сверен по коду (<code>ResultTestTags.MAX_BUTTON</code>) и проверен в дереве доступности на Android Demo (<code>resource-id</code>) и iOS Demo (<code>accessibilityIdentifier</code>), включая внешний вид кнопки и переход в канал.</p>
+        </div>
+      </li>
     </ol>
   </section>
 
   <footer>
-    <div>Обновлено 21 декабря 2026. Источники:</div>
+    <div>Обновлено 22 декабря 2026. Источники:</div>
     <ul>
       <li><a href="https://github.com/appium/appium-uiautomator2-driver" target="_blank" rel="noopener">Драйвер UiAutomator2: disableIdLocatorAutocompletion, mapTestTagToResourceId</a></li>
       <li><a href="https://kotlinlang.org/docs/multiplatform/compose-ios-accessibility.html" target="_blank" rel="noopener">Compose Multiplatform: доступность на iOS, testTag и accessibilityIdentifier</a></li>
