@@ -361,7 +361,7 @@
       <span class="chip ok">Иконки и тема проверены на Android Demo и iOS Demo</span>
       <span class="chip ok">Теги уведомлений проверены на Android Demo и iOS Demo</span>
       <span class="chip warn">Часть кнопок меняет настоящие данные — см. «Осторожно»</span>
-      <span class="chip">Обновлено 22 декабря 2026</span>
+      <span class="chip">Обновлено 23 декабря 2026</span>
     </div>
     <nav class="toc" aria-label="Содержание">
       <a href="#find">Как искать</a>
@@ -538,7 +538,7 @@ AppiumBy.accessibilityId("profile_holiday_icons_checkbox")</pre>
   <section id="registry" class="registry">
     <div class="screen-head">
       <h2>Список тегов</h2>
-      <span class="small">Пилот — 28 сентября, займы, оплата, договоры и профиль — 29 сентября, карты, сервисы, подпись по АСП, документы личности, экран результата, вакансии, новости, персональный менеджер, «О приложении» и ИИ-чат — 30 сентября, дополнение карточек займов — 9 октября, главная — 14 октября, регион действия у патента — 3 ноября, подтверждение даты рождения при входе — 13 ноября, настройки иконок и темы — 27 ноября, разрешение на уведомления — 9 декабря, контактные лица — 15 декабря 2026</span>
+      <span class="small">Пилот — 28 сентября, займы, оплата, договоры и профиль — 29 сентября, карты, сервисы, подпись по АСП, документы личности, экран результата, вакансии, новости, персональный менеджер, «О приложении» и ИИ-чат — 30 сентября, дополнение карточек займов — 9 октября, главная — 14 октября, регион действия у патента — 3 ноября, подтверждение даты рождения при входе — 13 ноября, настройки иконок и темы — 27 ноября, разрешение на уведомления — 9 декабря, контактные лица — 15 декабря, интерактивный онбординг — 23 декабря 2026</span>
     </div>
     <div class="registry-tools">
       <label for="tag-filter">Найти элемент или тег</label>
@@ -959,6 +959,7 @@ AppiumBy.accessibilityId("profile_holiday_icons_checkbox")</pre>
             <tr><td>Тема, код доступа</td><td><span class="tag">profile_theme_button</span> <span class="tag">profile_change_access_code_button</span></td><td></td></tr>
             <tr><td>Вход по биометрии: переключатель или подсказка</td><td><span class="tag">profile_biometric_switch</span> <span class="tag">profile_biometric_help_button</span></td><td>переключатель — если на устройстве настроена биометрия, иначе кнопка подсказки</td></tr>
             <tr><td>О компании, информация для клиента, о приложении</td><td><span class="tag">profile_about_company_button</span> <span class="tag">profile_client_info_button</span> <span class="tag">profile_about_app_button</span></td><td></td></tr>
+            <tr><td>Справка по приложению</td><td><span class="tag">profile_app_guide_button</span></td><td>в блоке «Информация»; запускает обзорный тур. Скрывается, если сборка на модерации в маркете</td></tr>
             <tr id="profile-logout"><td>Выйти</td><td><span class="tag">profile_logout_button</span></td><td>открывает диалог выхода</td></tr>
             <tr><td>Диалог выхода: заголовок и текст</td><td><span class="tag">profile_logout_dialog_title</span> <span class="tag">profile_logout_dialog_message</span></td><td>заголовок «Выход из аккаунта» сохраняется; после подтверждения вопрос сменяется на «Выходим…»</td></tr>
             <tr><td>Диалог выхода: «Выйти» и «Отмена»</td><td><span class="tag">profile_logout_dialog_confirm_button</span> <span class="tag">profile_logout_dialog_dismiss_button</span></td><td>только до подтверждения; после нажатия «Выйти» обе кнопки исчезают</td></tr>
@@ -1141,6 +1142,7 @@ AppiumBy.accessibilityId("sign_in_button")</pre>
           <thead><tr><th>Элемент</th><th>Тег</th><th>Когда есть</th></tr></thead>
           <tbody>
             <tr><td>Прокручиваемый список экрана</td><td><span class="tag">bank_cards_list</span></td><td>на iOS — элемент типа <code>Other</code></td></tr>
+            <tr><td>«?» — Справка по экрану</td><td><span class="tag">top_bar_action_button</span></td><td>в верхней панели справа; запускает локальный тур по экрану карт. Скрывается на странице привязки карты и на модерации в маркете</td></tr>
             <tr><td>Карта</td><td><span class="tag">bank_cards_item</span></td><td>по элементу на карту; на iOS — элемент типа <code>Other</code></td></tr>
             <tr><td>Номер карты</td><td><span class="tag">bank_cards_item_number_text</span></td><td>последние 4 цифры, например «*0078»</td></tr>
             <tr><td>Меню карты (три точки)</td><td><span class="tag">bank_cards_item_menu_button</span></td><td>если отвязка карт включена на сервере и у клиента больше одной карты; сейчас выключена</td></tr>
@@ -1468,7 +1470,7 @@ AppiumBy.accessibilityId("sign_in_button")</pre>
         </table>
       </div>
       <h4>Как проверить предупреждение о VPN</h4>
-      <p class="small">Шторка не блокирует приложение и может появиться поверх любого экрана (включая вход и PIN-код), если активен VPN и в Firebase Remote Config <code>vpn_warning_enabled=true</code>. Показ откладывается, пока открыты глобальные окна обновления, запроса уведомлений, оценки приложения или новости с сервера. Закрывается по <code>vpn_warning_close_button</code>, тапу на <code>vpn_warning_dismiss_area</code>, свайпу вниз или кнопке «Назад». После закрытия повторно не появляется, пока VPN остаётся активным (кратковременный разрыв короче 2 секунд при смене сети закрытие не сбрасывает); возвращается после отключения VPN от 2 секунд и повторного включения либо после перезапуска приложения. На Android при раздельном туннелировании с исключением приложения шторка не показывается.</p>
+      <p class="small">Шторка не блокирует приложение и может появиться поверх любого экрана (включая вход и PIN-код), если активен VPN и в Firebase Remote Config <code>vpn_warning_enabled=true</code>. Показ откладывается, пока открыты глобальные окна обновления, запроса уведомлений, оценки приложения, новости с сервера, интерактивный онбординг или шторка его предложения. Закрывается по <code>vpn_warning_close_button</code>, тапу на <code>vpn_warning_dismiss_area</code>, свайпу вниз или кнопке «Назад». После закрытия повторно не появляется, пока VPN остаётся активным (кратковременный разрыв короче 2 секунд при смене сети закрытие не сбрасывает); возвращается после отключения VPN от 2 секунд и повторного включения либо после перезапуска приложения. На Android при раздельном туннелировании с исключением приложения шторка не показывается.</p>
       <div class="setup">
         <div class="code">
           <button class="copy" type="button" data-copy="vpn-warning-example-android">Копировать</button>
@@ -1484,6 +1486,47 @@ AppiumBy.accessibilityId("vpn_warning_close_button")</pre>
         </div>
       </div>
       <p class="note">Теги и условия показа сверены по коду (<code>ShellTestTags</code>, <code>VpnWarningBottomSheet</code>, <code>AppIllustratedBottomSheet</code> с <code>exposeTestTags()</code>). Показ и закрытие шторки проверены вручную на Android Demo и iOS Demo. Отдельного прогона этих селекторов через Appium и инспекции дерева элементов на устройствах не было.</p>
+    </div>
+
+    <div class="screen" data-screen id="app-tour">
+      <div class="screen-head"><h3>Интерактивный онбординг («Справка по приложению»)</h3><span class="small">шторка первого предложения на главной, обзорный тур и тур «Банковские карты»</span></div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Элемент</th><th>Тег</th><th>Когда есть</th></tr></thead>
+          <tbody>
+            <tr><td>Шторка предложения: прозрачная область закрытия</td><td><span class="tag">tour_offer_dismiss_area</span></td><td>при первом входе на главную, пока выбор не сохранён и сборка не на модерации; сбрасывается при переустановке</td></tr>
+            <tr><td>Шторка предложения: заголовок и подзаголовок</td><td><span class="tag">tour_offer_title</span> <span class="tag">tour_offer_subtitle</span></td><td>«Добро пожаловать!» и приглашение пройти тур</td></tr>
+            <tr><td>Шторка предложения: «Позже» и «Начать знакомство»</td><td><span class="tag">tour_offer_later_button</span> <span class="tag">tour_offer_start_button</span></td><td>сохраняют выбор в <code>AppConfigs</code>; «Начать знакомство» открывает обзорный тур</td></tr>
+            <tr><td>Оверлей подсказки</td><td><span class="tag">tour_overlay</span></td><td>на каждом шаге тура; основной экран под оверлеем скрыт из дерева доступности через <code>clearAndSetSemantics {}</code></td></tr>
+            <tr><td>Бейдж «Справка · Демо-данные»</td><td><span class="tag">tour_demo_badge_text</span></td><td>сверху экрана во время тура</td></tr>
+            <tr><td>Счётчик шагов</td><td><span class="tag">tour_step_counter_text</span></td><td>например, «1 из 9» (10 при включённом ИИ-чате; в картах — 2 или 3 в зависимости от флага отвязки)</td></tr>
+            <tr><td>Бейдж «Важно»</td><td><span class="tag">tour_nuance_badge_text</span></td><td>на шагах с неочевидными нюансами (в туре «Банковские карты»)</td></tr>
+            <tr><td>Заголовок и описание шага</td><td><span class="tag">tour_title_text</span> <span class="tag">tour_description_text</span></td><td>обзорный тур включает 5-й шаг «Быстрый поиск» перед чатом с оператором</td></tr>
+            <tr><td>Закрыть (крестик) и «Пропустить»</td><td><span class="tag">tour_close_button</span> <span class="tag">tour_skip_button</span></td><td>закрывают тур без сброса живого экрана</td></tr>
+            <tr><td>Назад</td><td><span class="tag">tour_back_button</span></td><td>на всех шагах, кроме первого</td></tr>
+            <tr><td>Далее и Готово</td><td><span class="tag">tour_next_button</span> <span class="tag">tour_done_button</span></td><td>«Далее» на промежуточных шагах, «Готово» на последнем</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="setup">
+        <div class="code">
+          <button class="copy" type="button" data-copy="tour-example-android">Копировать</button>
+<pre id="tour-example-android">// Android, Java / Kotlin
+AppiumBy.id("tour_offer_start_button")
+AppiumBy.id("tour_overlay")
+AppiumBy.id("tour_next_button")
+AppiumBy.id("profile_app_guide_button")</pre>
+        </div>
+        <div class="code">
+          <button class="copy" type="button" data-copy="tour-example-ios">Копировать</button>
+<pre id="tour-example-ios">// iOS, Java / Kotlin
+AppiumBy.accessibilityId("tour_offer_start_button")
+AppiumBy.accessibilityId("tour_overlay")
+AppiumBy.accessibilityId("tour_next_button")
+AppiumBy.accessibilityId("profile_app_guide_button")</pre>
+        </div>
+      </div>
+      <p class="note">Константы сверены по коду (<code>TourTestTags</code>, <code>ProfileSettingsTestTags</code>, <code>CommonTestTags</code>). Теги шторки предложения, оверлея, пункта в профиле и кнопки «?» проверены в дереве доступности на Android Demo и iOS Demo. При нахождении сборки на модерации в маркете (<code>isAppUnderReview</code>) шторка предложения, пункт в профиле и кнопка «?» скрываются. Отдельного прогона клиентом Appium не проводилось.</p>
     </div>
   </section>
 
@@ -1682,11 +1725,18 @@ AppiumBy.accessibilityId("vpn_warning_close_button")</pre>
           <p>Тег сверен по коду (<code>ResultTestTags.MAX_BUTTON</code>) и проверен в дереве доступности на Android Demo (<code>resource-id</code>) и iOS Demo (<code>accessibilityIdentifier</code>), включая внешний вид кнопки и переход в канал.</p>
         </div>
       </li>
+      <li>
+        <div class="body">
+          <div class="title"><h3>Интерактивный онбординг («Справка по приложению») · 23 декабря 2026</h3><span class="chip ok">Проверено на Android Demo и iOS Demo</span></div>
+          <p>В разделе <a href="#app-tour">«Интерактивный онбординг»</a> добавлены 16 тегов <code>TourTestTags</code> для шторки предложения (<code>tour_offer_…</code>) и оверлея подсказки (<code>tour_overlay</code>, <code>tour_demo_badge_text</code>, <code>tour_step_counter_text</code>, <code>tour_nuance_badge_text</code>, <code>tour_title_text</code>, <code>tour_description_text</code>, <code>tour_close_button</code>, <code>tour_skip_button</code>, <code>tour_back_button</code>, <code>tour_next_button</code>, <code>tour_done_button</code>). В разделе «Профиль» добавлен пункт <span class="tag">profile_app_guide_button</span>, в «Банковских картах» — кнопка справки <span class="tag">top_bar_action_button</span>. Все точки входа скрываются, если сборка находится на модерации в маркете.</p>
+          <p>Локаторы сверены по коду и проверены в дереве доступности на Android Demo и iOS Demo. Отдельного прогона клиентом Appium не проводилось.</p>
+        </div>
+      </li>
     </ol>
   </section>
 
   <footer>
-    <div>Обновлено 22 декабря 2026. Источники:</div>
+    <div>Обновлено 23 декабря 2026. Источники:</div>
     <ul>
       <li><a href="https://github.com/appium/appium-uiautomator2-driver" target="_blank" rel="noopener">Драйвер UiAutomator2: disableIdLocatorAutocompletion, mapTestTagToResourceId</a></li>
       <li><a href="https://kotlinlang.org/docs/multiplatform/compose-ios-accessibility.html" target="_blank" rel="noopener">Compose Multiplatform: доступность на iOS, testTag и accessibilityIdentifier</a></li>
